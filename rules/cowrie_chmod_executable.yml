@@ -1,0 +1,21 @@
+title: Cowrie File Made Executable or World Writable
+id: 9b4c0d5e-2f6a-4b7c-8d9e-0f1a2b3c4d17
+status: experimental
+description: Detects chmod making a file executable (+x) or world writable (777), a common step right before running a downloaded payload.
+author: Paul Tran
+date: 2026-12-20
+references:
+    - https://attack.mitre.org/techniques/T1222/002/
+tags:
+    - attack.defense-evasion
+    - attack.t1222.002
+logsource:
+    product: cowrie
+detection:
+    selection:
+        eventid: cowrie.command.input
+        input|re: 'chmod\s+(\+x|[ua]\+x|[0-7]?[0-7][0-7]7)\b'
+    condition: selection
+falsepositives:
+    - Administrators setting permissions on their own scripts
+level: medium

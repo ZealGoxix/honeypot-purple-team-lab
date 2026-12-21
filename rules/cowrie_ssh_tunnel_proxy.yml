@@ -1,0 +1,20 @@
+title: Cowrie SSH Tunnel Used as Proxy
+id: 8c2d4e6f-1a3b-4c5d-8e7f-9a1b3c5d7e40
+status: experimental
+description: Detects an attacker asking the SSH server to forward a TCP connection to another host (direct-tcpip), i.e. using the honeypot as a proxy to hide their origin, send spam or reach other targets. Added in v2 after real-world validation.
+author: Paul Tran
+date: 2026-12-20
+references:
+    - https://attack.mitre.org/techniques/T1090/
+tags:
+    - attack.command-and-control
+    - attack.t1090
+logsource:
+    product: cowrie
+detection:
+    selection:
+        eventid: cowrie.direct-tcpip.request
+    condition: selection
+falsepositives:
+    - Legitimate SSH port forwarding by administrators
+level: medium

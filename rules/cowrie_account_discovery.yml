@@ -1,0 +1,30 @@
+title: Cowrie Local Account Discovery
+id: 4c1d7e2f-9a3b-4d5c-8e6f-7a8b9c0d1e22
+status: experimental
+description: Detects attackers enumerating who they are and which local accounts exist (whoami, id, w, /etc/passwd, /etc/shadow).
+author: Paul Tran
+date: 2026-12-20
+references:
+    - https://attack.mitre.org/techniques/T1087/001/
+    - https://attack.mitre.org/techniques/T1033/
+tags:
+    - attack.discovery
+    - attack.t1087.001
+    - attack.t1033
+logsource:
+    product: cowrie
+detection:
+    selection_event:
+        eventid: cowrie.command.input
+    selection_files:
+        input|contains:
+            - '/etc/passwd'
+            - '/etc/shadow'
+            - '/etc/group'
+            - 'getent passwd'
+    selection_cmds:
+        input|re: '^\s*(whoami|id|w|who|last)(\s|$)'
+    condition: selection_event and (selection_files or selection_cmds)
+falsepositives:
+    - Administrators checking logged in users
+level: low

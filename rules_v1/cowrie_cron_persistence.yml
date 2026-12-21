@@ -1,0 +1,30 @@
+title: Cowrie Cron Job Persistence
+id: 5f2a6b3c-8d4e-4f1a-9b2c-3d4e5f6a7b95
+status: experimental
+description: Detects attackers scheduling a payload to run automatically with crontab or by writing to cron files.
+author: Paul Tran
+date: 2026-12-20
+references:
+    - https://attack.mitre.org/techniques/T1053/003/
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.003
+logsource:
+    product: cowrie
+detection:
+    selection_cmd:
+        eventid: cowrie.command.input
+        input|contains:
+            - 'crontab'
+            - '/etc/cron'
+            - '/var/spool/cron'
+    selection_write:
+        eventid: cowrie.session.file_download
+        destfile|contains:
+            - '/etc/cron'
+            - '/var/spool/cron'
+    condition: 1 of selection_*
+falsepositives:
+    - Administrators listing or editing scheduled jobs
+level: high

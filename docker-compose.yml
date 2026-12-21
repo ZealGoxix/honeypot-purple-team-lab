@@ -1,0 +1,30 @@
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: cowrie
+    restart: unless-stopped
+    environment:
+      - COWRIE_TELNET_ENABLED=yes
+    volumes:
+      - cowrie-logs:/cowrie/cowrie-git/var/log/cowrie
+      - ./cowrie/userdb.txt:/cowrie/cowrie-git/etc/userdb.txt:ro
+    networks:
+      - honeynet
+    mem_limit: 512m
+
+  attacker:
+    build: ./attacker
+    container_name: attacker
+    command: sleep infinity
+    volumes:
+      - ./attacker/scripts:/scripts
+    networks:
+      - honeynet
+    mem_limit: 256m
+
+networks:
+  honeynet:
+    internal: true
+
+volumes:
+  cowrie-logs:

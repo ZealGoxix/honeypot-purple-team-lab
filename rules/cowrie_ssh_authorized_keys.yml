@@ -1,0 +1,24 @@
+title: Cowrie SSH Authorized Keys Modification
+id: 1d5e9f2a-6b3c-4a7d-8e1f-9a0b1c2d3e84
+status: experimental
+description: Detects an attacker planting their own SSH public key so they can log back in later without a password.
+author: Paul Tran
+date: 2026-12-20
+references:
+    - https://attack.mitre.org/techniques/T1098/004/
+tags:
+    - attack.persistence
+    - attack.t1098.004
+logsource:
+    product: cowrie
+detection:
+    selection_cmd:
+        eventid: cowrie.command.input
+        input|contains: 'authorized_keys'
+    selection_write:
+        eventid: cowrie.session.file_download
+        destfile|endswith: 'authorized_keys'
+    condition: 1 of selection_*
+falsepositives:
+    - Administrators adding their own keys
+level: high

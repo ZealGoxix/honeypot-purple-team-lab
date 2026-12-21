@@ -1,0 +1,43 @@
+title: Cowrie SSH Failed Login
+id: 6b1f4c2a-3d5e-4f7a-9b8c-1a2d3e4f5a60
+name: cowrie_ssh_login_failed
+status: experimental
+description: A single failed SSH/Telnet login against the Cowrie honeypot. Building block for the brute force correlation rule below.
+author: Paul Tran
+date: 2026-12-20
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+logsource:
+    product: cowrie
+detection:
+    selection:
+        eventid: cowrie.login.failed
+    condition: selection
+falsepositives:
+    - A legitimate user mistyping a password (rare on a honeypot)
+level: low
+---
+title: Cowrie SSH Brute Force - 10 or More Failed Logins From One Source in 5 Minutes
+id: 0c7d2e91-8a4b-4c3d-b2e1-5f6a7b8c9d01
+status: experimental
+description: Detects password guessing by counting failed logins from the same source IP inside a 5 minute window.
+author: Paul Tran
+date: 2026-12-20
+references:
+    - https://attack.mitre.org/techniques/T1110/001/
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+correlation:
+    type: event_count
+    rules:
+        - cowrie_ssh_login_failed
+    group-by:
+        - src_ip
+    timespan: 5m
+    condition:
+        gte: 10
+falsepositives:
+    - Misconfigured automation retrying bad credentials
+level: medium

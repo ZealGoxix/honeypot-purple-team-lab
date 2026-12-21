@@ -1,0 +1,41 @@
+title: Cowrie Virtualization or Sandbox Check
+id: 3e8f2a1b-4c6d-4e9f-8a2b-5c7d9e1f3a28
+status: experimental
+description: Detects attackers checking whether they are inside a virtual machine (dmesg, lspci or dmidecode searched for hypervisor names). Bots do this to avoid honeypots and analysis sandboxes. Added in v2 after real-world validation.
+author: Paul Tran
+date: 2026-12-20
+references:
+    - https://attack.mitre.org/techniques/T1497/001/
+tags:
+    - attack.defense-evasion
+    - attack.discovery
+    - attack.t1497.001
+logsource:
+    product: cowrie
+detection:
+    selection_event:
+        eventid: cowrie.command.input
+    selection_tool:
+        input|contains:
+            - 'dmesg'
+            - 'lspci'
+            - 'dmidecode'
+            - '/sys/class/dmi'
+            - '/proc/scsi'
+    selection_keyword:
+        input|contains:
+            - 'irt'
+            - 'vmware'
+            - 'vbox'
+            - 'qemu'
+            - 'kvm'
+            - 'hyper'
+            - 'xen'
+    selection_direct:
+        input|contains:
+            - 'systemd-detect-virt'
+            - 'virt-what'
+    condition: selection_event and ((selection_tool and selection_keyword) or selection_direct)
+falsepositives:
+    - Administrators confirming which hypervisor a server runs on
+level: medium

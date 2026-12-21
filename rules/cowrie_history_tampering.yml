@@ -1,0 +1,25 @@
+title: Cowrie Shell History Tampering
+id: 7a3b8c4d-1e5f-4a6b-9c7d-8e9f0a1b2c06
+status: experimental
+description: Detects attackers disabling or wiping shell history to hide the commands they ran.
+author: Paul Tran
+date: 2026-12-20
+references:
+    - https://attack.mitre.org/techniques/T1070/003/
+tags:
+    - attack.defense-evasion
+    - attack.t1070.003
+logsource:
+    product: cowrie
+detection:
+    selection:
+        eventid: cowrie.command.input
+        input|contains:
+            - 'HISTFILE'
+            - 'history -c'
+            - '.bash_history'
+            - 'HISTSIZE=0'
+    condition: selection
+falsepositives:
+    - Privacy conscious administrators (rare)
+level: medium

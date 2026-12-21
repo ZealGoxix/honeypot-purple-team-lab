@@ -1,0 +1,32 @@
+title: Cowrie System Information Discovery
+id: 2a9e5b3c-7d1f-4e6a-8c2b-3d4e5f6a7b81
+status: experimental
+description: Detects commands attackers run right after login to learn the OS, kernel, CPU and memory of the box (often to pick a miner or exploit). v2 adds /etc/issue, /proc/version and hostnamectl, found in real-world data.
+author: Paul Tran
+date: 2026-12-20
+modified: 2026-12-20
+references:
+    - https://attack.mitre.org/techniques/T1082/
+tags:
+    - attack.discovery
+    - attack.t1082
+logsource:
+    product: cowrie
+detection:
+    selection_event:
+        eventid: cowrie.command.input
+    selection_cmd:
+        input|contains:
+            - 'uname'
+            - '/proc/cpuinfo'
+            - 'lscpu'
+            - '/etc/os-release'
+            - '/etc/issue'
+            - '/proc/version'
+            - 'hostnamectl'
+            - 'free -m'
+            - 'nproc'
+    condition: selection_event and selection_cmd
+falsepositives:
+    - Administrators checking system details (unexpected on a honeypot)
+level: low
