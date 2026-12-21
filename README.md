@@ -180,9 +180,6 @@ results/                    Every report behind the numbers above
 - **CyberLab honeynet dataset:** Sedlar, U., Kren, M., Štefanič Južnič, L., Volk, M. (2020). University of Ljubljana, Faculty of Electrical Engineering. Zenodo. [doi:10.5281/zenodo.3687527](https://doi.org/10.5281/zenodo.3687527). Licensed CC BY 4.0. The data is downloaded by script and not redistributed in this repo.
 - [Sigma](https://github.com/SigmaHQ/sigma) rule format and [MITRE ATT&CK](https://attack.mitre.org/).
 
-## Author
-
-Paul Tran, cybersecurity student at Louisiana State University.
 
 ## License
 
