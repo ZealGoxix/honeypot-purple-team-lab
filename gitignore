@@ -1,0 +1,16 @@
+# Large third-party data: fetched by datasets/download_cyberlab.sh, not committed
+datasets/cyberlab/
+
+# Stray copy of the Cowrie log from early manual testing (the real logs are in logs/)
+/cowrie.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
